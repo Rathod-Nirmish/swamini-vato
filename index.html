@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d4580a" />
+  <title>સ્વામીની વાતો</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── HEADER ── -->
+    <header class="header" id="header">
+      <div class="header-inner">
+        <h1 class="title">સ્વામીની વાતો</h1>
+        <div class="controls">
+          <!-- Desktop: dropdown -->
+          <select class="timer-select" id="timerSelect" aria-label="Timer interval">
+            <option value="120">2 મિનિટ</option>
+            <option value="300">5 મિનિટ</option>
+            <option value="600">10 મિનિટ</option>
+          </select>
+          <!-- Mobile: tap-to-cycle button -->
+          <button class="timer-btn" id="timerBtn" aria-label="Change timer">2 મિ.</button>
+          <!-- Font size -->
+          <button class="font-btn" id="fontDecrease" aria-label="Decrease font size">A−</button>
+          <button class="font-btn" id="fontIncrease" aria-label="Increase font size">A+</button>
+        </div>
+      </div>
+      <!-- Progress bar lives inside header so it hides with it -->
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main" id="main">
+      <div class="content-wrap">
+        <p class="content" id="content"></p>
+        <div class="item-counter" id="itemCounter">1 / 1</div>
+      </div>
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer" id="footer">
+      <div class="footer-nav">
+        <button class="nav-btn" id="prevBtn" aria-label="Previous">&#8249;</button>
+        <div class="timer-display" id="timerDisplay">2:00</div>
+        <button class="nav-btn" id="nextBtn" aria-label="Next">&#8250;</button>
+      </div>
+      <select class="jump-select" id="jumpSelect" aria-label="Jump to item"></select>
+    </footer>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

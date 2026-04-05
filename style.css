@@ -1,0 +1,300 @@
+/* ════════════════════════════════════════════════════
+   style.css  —  સ્વામીની વાતો
+   ════════════════════════════════════════════════════ */
+
+:root {
+  --primary:       #d4580a;
+  --primary-dark:  #b34508;
+  --primary-light: #fdf0e6;
+  --text:          #2c1810;
+  --text-muted:    #b0967e;
+  --bg:            #fffaf6;
+  --border:        #ecddd2;
+
+  /* Set at runtime by JS for accurate mobile padding */
+  --header-height: 64px;
+  --footer-height: 84px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  font-family: 'Noto Sans Gujarati', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════════════
+   APP SHELL  (desktop: flex column)
+   ══════════════════════════════════ */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 820px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 0 48px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════
+   HEADER
+   ══════════════════════════════════ */
+.header {
+  flex-shrink: 0;
+  background: var(--primary);
+  color: #fff;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  min-height: 52px;
+}
+
+.title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Desktop timer dropdown */
+.timer-select {
+  font-family: inherit;
+  padding: 5px 8px;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.timer-select option { background: var(--primary-dark); }
+
+/* Mobile timer cycle button (hidden by default) */
+.timer-btn {
+  display: none;
+  font-family: inherit;
+  padding: 6px 13px;
+  border: 1.5px solid rgba(255,255,255,0.6);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.timer-btn:active { background: rgba(255,255,255,0.22); }
+
+/* Font-size buttons */
+.font-btn {
+  padding: 5px 10px;
+  border: 1.5px solid rgba(255,255,255,0.55);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 38px;
+  text-align: center;
+  transition: background 0.15s;
+}
+.font-btn:active { background: rgba(255,255,255,0.22); }
+
+/* Progress bar */
+.progress-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.25);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #fff;
+  transition: width 1s linear;
+}
+
+/* ══════════════════════════════════
+   MAIN CONTENT
+   ══════════════════════════════════ */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content-wrap {
+  width: 100%;
+  max-width: 680px;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.content {
+  font-size: 22px;
+  line-height: 2;
+  color: var(--text);
+  transition: opacity 0.22s ease;
+}
+.content.fading { opacity: 0; }
+
+.item-counter {
+  margin-top: 24px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* ══════════════════════════════════
+   FOOTER
+   ══════════════════════════════════ */
+.footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 24px 14px;
+  background: var(--primary-light);
+  border-top: 1px solid var(--border);
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Jump-to dropdown */
+.jump-select {
+  width: 100%;
+  font-family: inherit;
+  padding: 7px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.88rem;
+  cursor: pointer;
+  appearance: auto;
+}
+.jump-select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.nav-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: #fff;
+  color: var(--primary);
+  font-size: 2.1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+  flex-shrink: 0;
+  user-select: none;
+}
+.nav-btn:active {
+  background: var(--primary);
+  color: #fff;
+  transform: scale(0.91);
+}
+
+.timer-display {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  font-family: 'Courier New', monospace;
+  min-width: 64px;
+  text-align: center;
+}
+
+/* ══════════════════════════════════
+   MOBILE  (≤ 600px)
+   ══════════════════════════════════ */
+@media (max-width: 600px) {
+
+  /* Swap timer controls */
+  .timer-select { display: none; }
+  .timer-btn    { display: block; }
+
+  /* ── Fixed chrome with slide transitions ── */
+  .header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    transition: transform 0.35s ease;
+  }
+  .header.chrome-hidden {
+    transform: translateY(-100%);
+  }
+
+  .footer {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 100;
+    transition: transform 0.35s ease;
+  }
+  .footer.chrome-hidden {
+    transform: translateY(100%);
+  }
+
+  /* ── Main: fixed, fills viewport, padding tracks chrome ── */
+  .main {
+    position: fixed;
+    top: 0; bottom: 0; left: 0; right: 0;
+    overflow-y: auto;
+    align-items: flex-start;   /* allow scrolling when content overflows */
+    justify-content: flex-start;
+    padding-top: 0;
+    padding-bottom: 0;
+    transition: padding 0.35s ease;
+  }
+  .main.chrome-visible {
+    padding-top:    var(--header-height);
+    padding-bottom: var(--footer-height);
+  }
+
+  /* Content wrap fills available height so text is vertically centred */
+  .content-wrap {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 20px;
+  }
+
+  /* Slightly smaller on phones */
+  .title   { font-size: 1rem; }
+  .content { font-size: 20px; }
+  .nav-btn { width: 50px; height: 50px; font-size: 1.85rem; }
+  .footer  { padding: 12px 22px; }
+}
